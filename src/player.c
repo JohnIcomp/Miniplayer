@@ -1,12 +1,14 @@
 #include "player.h"
 #include "pilha.h"
+#include "fila.h"
 #include <stddef.h>
 #include <stdlib.h>
 
-struct player {
+struct player{
     t_musica *atual;
     t_pilha *historico;
     t_pilha *avanco;
+    t_fila *fila;
 };
 
 t_player *player_criar(void) {
@@ -90,4 +92,33 @@ int player_avancar(t_player *p) {
     pilha_desempilhar(p->avanco);
     p->atual = proxima;
     return 1;
+}
+
+t_musica *player_proxima(const t_player *p) {
+    if (p == NULL) {
+        return NULL;
+    }
+    return fila_frente(p->fila);
+}
+
+int player_proximo(t_player *p) {
+    if (p == NULL) {
+        return 0;
+    }
+    t_musica *m = fila_frente(p->fila);
+    if (m == NULL) {
+        return 0;
+    }
+    if (player_reproduzir(p, m) == 0) {
+        return 0;
+    }
+    fila_desenfileirar(p->fila);
+    return 1;
+}
+
+int player_enfileirar(t_player *p, t_musica *m) {
+    if (p == NULL || m == NULL) {
+        return 0;
+    }
+    return fila_enfileirar(p->fila, m) ? 1 : 0;
 }

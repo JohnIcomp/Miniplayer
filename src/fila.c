@@ -3,7 +3,9 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-struct fila { t_lse *lista; };
+struct fila {
+     t_lse *lista; 
+    };
 /* M08: implementar apenas delegando para lse_*. */
 t_fila *fila_criar(void) {
     t_fila *f = malloc(sizeof(t_fila));
