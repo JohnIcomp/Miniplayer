@@ -18,6 +18,7 @@ void *lse_buscar(const t_lse *lista, const void *chave, t_lse_comparador compara
 void *lse_remover(t_lse *lista, const void *chave, t_lse_comparador comparar);
 int lse_inserir_ordenado(t_lse *lista, void *carga, t_lse_comparador comparar);
 void lse_destruir(t_lse *lista, t_lse_destruir_carga destruir_carga);
+void lse_percorrer(const t_lse *lista, t_lse_visitar visitar);
 
 
 #endif

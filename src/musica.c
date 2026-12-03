@@ -6,21 +6,22 @@
 /* M01: substituir stubs por alocacao, copia segura de strings e free. */
 
 t_musica *musica_criar(int id, const char *titulo, const char *artista, int duracao) {
-
-    t_musica* nova = malloc(sizeof(t_musica)); //alocacao de memoria dinamia(cria variavel anonima em tempo de execucao)
-
+    if(titulo == NULL || artista == NULL){
+        return NULL;
+    }
+    t_musica* nova = malloc(sizeof(t_musica));
+    if(nova == NULL){
+        return NULL;
+    }
     nova->id = id;
-    strcpy(nova->titulo, titulo);
-    strcpy(nova->artista, artista);
+    strncpy(nova->titulo, titulo, sizeof(nova->titulo) - 1);
+    nova->titulo[sizeof(nova->titulo) - 1] = '\0';
+    strncpy(nova->artista, artista, sizeof(nova->artista) - 1);
+    nova->artista[sizeof(nova->artista) - 1] = '\0';
     nova->duracao = duracao;
-
-    return nova; 
+    return nova;
 }
 
-void musica_destruir(void *carga) { 
-/* TODO M01 */ 
-    assert(carga!=NULL);
-    free((t_musica*)carga);
-
-
+void musica_destruir(void *carga) {
+    free(carga);
 }
