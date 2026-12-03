@@ -75,7 +75,10 @@ int lse_inserir_inicio(t_lse *lista, void *carga){
      /* TODO M04 */
 
 int lse_inserir_fim(t_lse *lista, void *carga) {
-    assert(lista != NULL);
+    if(lista == NULL){
+        return 0;
+    }
+
     t_elem* novo = criar_elem_lse(carga);
     if(novo==NULL){
         return 0;
@@ -100,6 +103,9 @@ void *lse_remover_inicio(t_lse *lista){
 
     t_elem* prim= lista->inicio;
     lista->inicio = prim->prox;
+    if(lista->inicio == NULL){
+        lista->fim = NULL;
+    }
 
     void* carga = prim->carga;
     lista->tamanho--;
@@ -109,11 +115,11 @@ void *lse_remover_inicio(t_lse *lista){
      /* TODO M04 */
 void *lse_buscar(const t_lse *lista, const void *chave, t_lse_comparador cmp){
 
-    assert(lista!=NULL);
+    if(lista == NULL || cmp == NULL){ return NULL; }
     t_elem* cam = lista->inicio;
 
     while(cam!=NULL){
-        if (cmp(chave, cam->carga) == 0){
+        if (cmp(cam->carga, chave) == 0){
             return cam->carga;
         }else{
             cam = cam->prox;
@@ -124,12 +130,12 @@ void *lse_buscar(const t_lse *lista, const void *chave, t_lse_comparador cmp){
 } 
     /* TODO M04 */
 void *lse_remover(t_lse *lista, const void *chave, t_lse_comparador cmp){
-    assert(lista != NULL); 
+    if(lista == NULL || cmp == NULL){ return NULL; } 
     bool achou=false;
     t_elem * cam = lista->inicio;
     t_elem* ant = NULL;
     while((cam!=NULL) && (!achou)){
-        if(cmp(chave, cam->carga)==0){
+        if(cmp(cam->carga, chave)==0){
             achou = true;
         }else{
             ant = cam;  
@@ -215,4 +221,14 @@ void lse_destruir(t_lse *lista, t_lse_destruir_carga destruir_carga) {
     }
     free(lista);
 }
-/* TODO M03 */ 
+
+void lse_percorrer(const t_lse *lista, t_lse_visitar visitar){
+    if(lista == NULL || visitar == NULL){
+        return;
+    }
+    t_elem* cam = lista->inicio;
+    while(cam != NULL){
+        visitar(cam->carga);
+        cam = cam->prox;
+    }
+}

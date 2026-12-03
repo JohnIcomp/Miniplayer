@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include "lse.h"
+#include "musica.h"
 
 static int comparar_int(const void *carga, const void *chave) {
     int a = *(const int *)carga, b = *(const int *)chave;
@@ -29,9 +30,17 @@ static void conferir(t_lse *l, int n) {
 static void teste_inserir_fim_e_buscar(void) {
     int a=10,b=20,c=30,ausente=99;
     t_lse *l=lse_criar(); assert(l);
-    // implementar testes que comprovem inserção de elemento no final
-
-    // implementar testes que comprovem a bsuca por elementos presentes e ausentes;
+    // inserção de elemento no final
+    assert(lse_inserir_fim(l,&a)==1);
+    assert(lse_inserir_fim(l,&b)==1);
+    assert(lse_inserir_fim(l,&c)==1);
+    esperados[0]=&a; esperados[1]=&b; esperados[2]=&c; conferir(l,3);
+    // busca por elementos presentes e ausentes
+    assert(lse_buscar(l,&a,comparar_int)==&a);
+    assert(lse_buscar(l,&b,comparar_int)==&b);
+    assert(lse_buscar(l,&c,comparar_int)==&c);
+    assert(lse_buscar(l,&ausente,comparar_int)==NULL);
+    conferir(l,3);
     lse_destruir(l,NULL);
 }
 static void teste_remover_cabeca_meio_cauda(void) {
@@ -43,11 +52,13 @@ static void teste_remover_cabeca_meio_cauda(void) {
     assert(lse_inserir_fim(l,&d)==1);
     // remover do meio
     assert(lse_remover(l,&b,comparar_int)==&b);
-    
+    esperados[0]=&a; esperados[1]=&c; esperados[2]=&d; conferir(l,3);
     // remover do fim
-    
+    assert(lse_remover(l,&d,comparar_int)==&d);
+    esperados[0]=&a; esperados[1]=&c; conferir(l,2);
     // remover do inicio
-
+    assert(lse_remover(l,&a,comparar_int)==&a);
+    esperados[0]=&c; conferir(l,1);
     lse_destruir(l,NULL);
 }
 static void teste_remover_inicio(void) {
@@ -58,9 +69,14 @@ static void teste_remover_inicio(void) {
     assert(lse_inserir_fim(l,&b)==1);
     assert(lse_inserir_fim(l,&c)==1);
 
-  // implementar testes remover do inicio de uma lista com elementos
-  
-  
+  // remover do inicio de uma lista com elementos
+    assert(lse_remover_inicio(l)==&a);
+    esperados[0]=&b; esperados[1]=&c; conferir(l,2);
+    assert(lse_buscar(l,&ausente,comparar_int)==NULL);
+    assert(lse_remover_inicio(l)==&b);
+    assert(lse_remover_inicio(l)==&c);
+    assert(lse_tamanho(l)==0);
+    assert(lse_remover_inicio(l)==NULL);
     lse_destruir(l,NULL);
 }
 static void teste_generico_musicas(void) {
