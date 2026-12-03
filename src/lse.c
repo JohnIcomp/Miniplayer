@@ -11,10 +11,11 @@ typedef struct elem {
     void *carga;
     struct elem *prox;
 } t_elem;
+
 struct lse {
     t_elem *inicio;
+    t_elem *fim;
     int tamanho;
-    /* M08 (otimizacao opcional): t_elem *fim; */
 };
 
 
@@ -63,6 +64,7 @@ int lse_inserir_inicio(t_lse *lista, void *carga){
     }
     if(lista->inicio == NULL){
         lista->inicio = novo;
+        lista->fim = novo; 
     }else{
         novo->prox = lista->inicio;
         lista->inicio = novo;
@@ -79,13 +81,11 @@ int lse_inserir_fim(t_lse *lista, void *carga) {
         return 0;
     }
     if (lista->inicio == NULL){
-        lista->inicio =novo;
+        lista->inicio = novo;
+        lista->fim = novo;
     }else{
-        t_elem* cam = lista->inicio;
-        while(cam->prox!=NULL){
-            cam = cam->prox;
-        }
-        cam->prox = novo;
+        lista->fim->prox = novo;
+        lista->fim = novo;
     }
     lista->tamanho++;
 
@@ -144,6 +144,11 @@ void *lse_remover(t_lse *lista, const void *chave, t_lse_comparador cmp){
         }else{
             ant->prox= cam->prox;
         }
+
+        if(lista->fim == cam){   
+            lista->fim = ant;     
+        } 
+
         void* carga = cam->carga;
         free(cam);
         lista->tamanho--;
@@ -183,6 +188,12 @@ int lse_inserir_ordenado(t_lse *lse, void *nova_carga, t_lse_comparador comparar
         ant->prox = novo;
         novo->prox = cam;
     }
+
+    if(novo->prox == NULL){     
+        lse->fim = novo;        
+    }    
+
+
     lse->tamanho++;
     return 1;
 
