@@ -44,7 +44,10 @@ A inserção ordenada coloca cada elemento na posição certa em vez de ordenar 
 `struct pilha { t_lse *lista; }`. O topo é o início da lista, o que torna empilhar, desempilhar e consultar o topo O(1). A pilha só usa a interface pública da lista.
 
 ### M07 — Player
-`struct player { t_musica *atual; t_pilha *historico; t_pilha *avanco; }`. As músicas pertencem à biblioteca; o player guarda apenas referências e destrói as pilhas com callback `NULL`. Anterior e avançar transferem a música atual entre as pilhas, consultando o topo antes de remover.
+`struct player { t_musica *atual; t_pilha *historico; t_pilha *avanco; }`. As músicas pertencem à biblioteca; o player guarda apenas referências e destrói as pilhas com callback NULL. Anterior e avançar transferem a música atual entre as pilhas, consultando o topo antes de remover.
 
 ### M08 — Fila e ponteiro `fim`
 `struct fila { t_lse *lista; }`, com a política FIFO (enfileirar no fim, retirar do início). O ponteiro `fim`, privado em `lse.c`, é mantido em todas as operações que mudam a lista e torna a inserção no fim O(1). O diagrama passa a ser: MiniPlayer → (Player, Fila) → (Pilha, Lista).
+
+## M09 — Integração da fila ao player
+`struct player { t_musica *atual; t_pilha *historico; t_pilha *avanco; t_fila *fila; }`. O player combina três estruturas: o histórico e o avanço (pilhas, para voltar e avançar) e a fila de próximas músicas. `player_proximo` reutiliza `player_reproduzir`, então o histórico e o avanço seguem as mesmas regras de antes. Todas as estruturas guardam referências para músicas da biblioteca e são destruídas com callback NULL.

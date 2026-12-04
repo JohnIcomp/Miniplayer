@@ -19,9 +19,12 @@ t_player *player_criar(void) {
     p->atual = NULL;
     p->historico = pilha_criar();
     p->avanco = pilha_criar();
-    if(p->historico == NULL || p->avanco == NULL){
+    p->fila = fila_criar();
+
+    if(p->historico == NULL || p->avanco == NULL || p->fila == NULL){
         pilha_destruir(p->historico, NULL);
         pilha_destruir(p->avanco, NULL);
+        fila_destruir(p->fila, NULL);
         free(p);
         return NULL;
     }
@@ -41,6 +44,7 @@ void player_destruir(t_player *p) {
     }
     pilha_destruir(p->historico, NULL);
     pilha_destruir(p->avanco, NULL);
+    fila_destruir(p->fila, NULL);
     free(p);
 }
 

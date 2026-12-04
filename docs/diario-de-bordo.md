@@ -66,9 +66,26 @@
 - Integrantes e papéis: John Kennedy de Almeida Castro (Codificação) e João Pedro do Nascimento Seixas (Documentação e teste)
 - Objetivo: Implementar o TAD Fila (FIFO) por composição com a lista simplesmente encadeada e otimizar a inserção no final da lista com um ponteiro para o último nó, sem alterar a interface pública.
 - O que implementamos: Implementamos `fila_criar`, `fila_enfileirar`, `fila_desenfileirar`, `fila_frente` e `fila_destruir` em src/fila.c, delegando para `lse_criar`, `lse_inserir_fim`, `lse_remover_inicio`, `lse_primeiro` e `lse_destruir`. Em src/lse.c, acrescentamos o campo privado fim à `struct lse` e passamos a atualizá-lo em `lse_criar`, `lse_inserir_inicio`, `lse_inserir_fim`, `lse_remover_inicio`, `lse_remover` e `lse_inserir_ordenado`.
-- Decisão técnica e justificativa: Guardamos o ponteiro fim apenas na representação privada da lista, de modo que lse.h e os contratos anteriores não mudaram. Com ele, `lse_inserir_fim` liga o novo nó diretamente ao último, sem percorrer a lista: `fila_enfileirar` passou de O(n) para O(1), o que verificamos por inspeção do código, já que não há mais laço na função. `fila_desenfileirar` e `fila_frente` continuam O(1); `lse_remover` e `lse_inserir_ordenado` continuam O(n). Os invariantes são: lista vazia com inicio e fim nulos, lista com um nó com `inicio == fim`, e `fim->prox == NULL`. Ao retirar o único nó, fim passa a NULL; ao remover o último nó por chave, `fim` passa a ser o nó anterior; na inserção ordenada, se o novo nó fica sem sucessor, ele vira o fim. A fila não copia cargas: `fila_desenfileirar` devolve a carga sem liberá-la e `fila_destruir` repassa o callback opcional.
+- Decisão técnica e justificativa: Guardamos o ponteiro fim apenas na representação privada da lista, de modo que lse.h e os contratos anteriores não mudaram. Com ele, `lse_inserir_fim` liga o novo nó diretamente ao último, sem percorrer a lista: `fila_enfileirar` passou de O(n) para O(1), o que verificamos por inspeção do código, já que não há mais laço na função. `fila_desenfileirar` e `fila_frente` continuam O(1); `lse_remover` e `lse_inserir_ordenado` continuam O(n). Os invariantes são: lista vazia com inicio e fim nulos, lista com um nó com inicio == fim, e fim->prox == NULL. Ao retirar o único nó, fim passa a NULL; ao remover o último nó por chave, fim passa a ser o nó anterior; na inserção ordenada, se o novo nó fica sem sucessor, ele vira o fim. A fila não copia cargas: `fila_desenfileirar` devolve a carga sem liberá-la e `fila_destruir` repassa o callback opcional.
 - Problema encontrado e solução: O Makefile.incremental da M08 usa `$(CC)`, que não existia no nosso ambiente; passamos CC=gcc na chamada do make.
 - Evidências de testes: Antes da otimização, executamos `make CC=gcc -f missoes/M08/Makefile.incremental test_m08` e `make CC=gcc build/test_fila && ./build/test_fila`, com as saídas "M08: testes aprovados" e "test_fila: OK".
 - Próxima ação: Integrar a fila ao controlador player na M09.
+
+## Missão M09 — 02/12
+- Integrantes e papéis: João Pedro do Nascimento Seixas (Codificação) e John Kennedy de Almeida Castro (Documentação e teste)
+- Objetivo: Integrar a fila de próximas músicas ao controlador `player`, que já tinha o histórico e o avanço, de modo que o player passe a combinar fila, música atual e navegação.
+- O que implementamos: Acrescentamos ao `player` o campo privado `fila` e as funções `player_enfileirar`, `player_proxima` e `player_proximo`. Tambem passams a criar a fila em `player_criar` e a destruí-la em `player_destruir`.
+- Decisão técnica e justificativa: Reutilizamos `player_reproduzir` dentro de `player_proximo`: a música da frente da fila vira a atual, a anterior vai para o histórico e o avanço é esvaziado, e só depois ela é retirada da fila; assim, se a reprodução falhar, a fila continua intacta. `player_proxima` apenas consulta a frente, sem retirá-la, e a navegação (anterior e avançar) não altera a fila. A fila, como as pilhas, guarda apenas referências e é destruída com callback NULL, pois as músicas pertencem à biblioteca. `player_enfileirar` rejeita player ou música NULL. Enfileirar e consultar a próxima são O(1); `player_proximo` custa O(k), sendo k o tamanho do avanço, por causa de `player_reproduzir`.
+- Problema encontrado e solução: No primeiro teste, `player_criar` não criava a fila (o campo `fila` ficava sem inicializar) e `player_destruir` não a destruía, o que fazia o teste falhar e causaria vazamento; passamos a criar a fila junto das pilhas, liberando tudo em caso de falha, e a destruí-la em `player_destruir`. Também foi preciso incluir src/fila.c no Makefile do teste da M07, que passou a depender da fila por causa do player, e passar o compilador (CC=gcc) ao make.
+- Evidências de testes: Executamos `make test_m09` e a saída foi "M09: testes aprovados.". O teste cobre fila e atual, consulta da próxima sem retirar, avançar para a próxima, voltar com `player_anterior`, argumentos NULL, instâncias independentes e músicas intactas depois de `player_destruir`.
+- Próxima ação: 
+
+## Missão M10 — 04/12
+- Integrantes e papéis: John Kennedy de Almeida Castro (Codificação) e João Pedro do Nascimento Seixas (Documentação e teste)
+- Objetivo: 
+- O que implementamos:
+- Decisão técnica e justificativa: 
+- Problema encontrado e solução: 
+- Evidências de testes: Realizar os testes finais (M11) e preparar a apresentação (M12).
 
 > Duplicar esta seção a cada missão e alternar os papéis na dupla.

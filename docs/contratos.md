@@ -236,6 +236,37 @@ A fila não copia cargas e verifica se é `NULL` antes de delegar.
 - **Comportamento:** delega a `lse_destruir` com o callback opcional e libera a fila; `NULL` não faz nada. Complexidade: O(n).
 - **Testes da M08:** `missoes/M08/test_m08.c`, `tests/test_fila.c`.
 
+## M09 — Player com fila de próximas músicas
+
+O player guarda a fila como referências; as músicas continuam sendo da biblioteca.
+
+### 30. player_enfileirar
+- **Assinatura:** `int player_enfileirar(t_player *p, t_musica *m);`
+- **Pré-condições:** `p` e `m` diferentes de `NULL`.
+- **Pós-condições:** a música vai para o final da fila de próximas (`fila_enfileirar`).
+- **Retorno:** `1` em sucesso; `0` para `p` ou `m` `NULL` ou falha de alocação, sem alterar a fila.
+- **Memória:** aloca só um nó; a música não é copiada.
+- **Invariantes:** ordem FIFO preservada; a música atual, o histórico e o avanço não mudam. O(1).
+- **Testes:** `missoes/M09/test_m09.c`.
+
+### 31. player_proxima
+- **Assinatura:** `t_musica *player_proxima(const t_player *p);`
+- **Pré-condições:** nenhuma (aceita `NULL`).
+- **Pós-condições:** consulta a frente da fila sem retirá-la.
+- **Retorno:** a próxima música; `NULL` se a fila estiver vazia ou `p` for `NULL`.
+- **Memória:** nenhuma.
+- **Invariantes:** o player não é alterado. O(1).
+- **Testes:** `missoes/M09/test_m09.c`.
+
+### 32. player_proximo
+- **Assinatura:** `int player_proximo(t_player *p);`
+- **Pré-condições:** `p != NULL`.
+- **Pós-condições:** reproduz a música da frente da fila com `player_reproduzir` (a atual vai para o histórico e o avanço é esvaziado) e só então a retira da fila.
+- **Retorno:** `1` se avançou na fila; `0` com fila vazia, `p` `NULL` ou falha ao reproduzir, sem alterar a fila.
+- **Memória:** só nós das estruturas; as músicas não são copiadas nem liberadas.
+- **Invariantes:** a fila só perde a frente depois de a reprodução dar certo. O(k), com k o tamanho do avanço.
+- **Testes:** `missoes/M09/test_m09.c`.
+
 ---
 
 ## Invariantes da LSE
@@ -244,3 +275,4 @@ A fila não copia cargas e verifica se é `NULL` antes de delegar.
 - Lista não vazia: `fim` aponta para o último nó e `fim->prox == NULL`; com um só nó, `inicio == fim`.
 - Há exatamente `tamanho` nós alcançáveis a partir de `inicio`.
 - O último nó aponta para `NULL` e não há ciclos.
+

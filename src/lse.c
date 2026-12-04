@@ -96,7 +96,9 @@ int lse_inserir_fim(t_lse *lista, void *carga) {
     }
      /* TODO M04 */
 void *lse_remover_inicio(t_lse *lista){
-    assert(lista!=NULL);
+    if(lista == NULL){
+        return NULL;
+    }
     if(lista->tamanho==0){
         return NULL;
     }

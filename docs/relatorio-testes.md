@@ -15,6 +15,8 @@
 | T12 | M03 | Testes originais `test_m03.c` | Rodada dos testes-base contendo `assert(1==0)` | Parar o programa ao atingir o ponto intencional de falha | Programa parado em `teste_lista_vazia`, logo na primeira sentinela | FALHA INTENCIONAL |
 | T13 | M03 | Robustez da lista | Adição com lista `NULL`, cargas `NULL` e callbacks facultativos | Lidar com parâmetros inválidos sem falha de memória e aceitar carga `NULL` | Cenários validados no teste auxiliar separado | PASSOU (AUXILIAR) |
 | T23 | M02–M03 | `make test_missoes` | Rodada dos testes incrementais até a M03 | Rodar as suítes configuradas na sequência estabelecida pelo Makefile | M02 foi aprovada e a rodada parou na sentinela da M03 | FALHA INTENCIONAL |
+| T24 | M09 | `player_enfileirar`, `player_proxima`, `player_proximo` | player NULL, música NULL, duas filas | retornos seguros; fila de um player não afeta o outro | M09: testes aprovados. | PASSOU |
+| T25 | M09 | argumentos inválidos e instâncias independentes | enfileirar, consultar próxima, avançar na fila, voltar e avançar com espaço | atual e próxima corretas após cada passo; músicas intactas após destruir | M09: testes aprovados. | PASSOU |
 | T30 | M05 | `lse_inserir_ordenado` | lista vazia, início, meio e fim | lista fica ordenada, tamanho correto | | |
 | T31 | M05 | `lse_inserir_ordenado` | empates com registros de música | novo elemento depois dos iguais | | |
 | T32 | M05 | `lse_inserir_ordenado` | lista ou comparador `NULL`; reinserção | devolve 0 sem alterar; lista consistente | | |
@@ -25,6 +27,7 @@
 | T37 | M07 | `player` (teste próprio) | repetir música; sequência longa; novo toque descarta o avanço | estado conforme contrato | | |
 | T38 | M08 | `fila_*` | ordem FIFO, frente sem remover, destruição com callback | ordem correta | | |
 | T39 | M08 | `lse` (operações mistas) | inserir, remover e ordenar misturados | `fim` e `tamanho` consistentes | | |
+
 
 ## Casos-limite
 
